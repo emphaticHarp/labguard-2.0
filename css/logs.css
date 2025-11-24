@@ -113,6 +113,50 @@
     margin-bottom: 2rem;
 }
 
+    .recent-logs {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .recent-logs .log-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        border-radius: 10px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+        box-shadow: 0 8px 24px rgba(16,24,40,0.04);
+    }
+
+    .recent-logs .log-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .recent-logs .log-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .recent-logs .log-time {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+    }
+
+    .recent-logs .log-message {
+        font-size: 0.95rem;
+        color: var(--text-primary);
+    }
+
 .logs-header {
     display: grid;
     grid-template-columns: 150px 100px 120px 1fr 100px 120px;

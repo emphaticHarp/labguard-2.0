@@ -6,6 +6,18 @@ class LabGuardCharts {
         this.init();
     }
 
+    // Read CSS variables to make charts theme-aware
+    getThemeColors() {
+        const s = getComputedStyle(document.documentElement);
+        const primary = s.getPropertyValue('--primary').trim() || '#2563eb';
+        const success = s.getPropertyValue('--success').trim() || '#10b981';
+        const warning = s.getPropertyValue('--warning').trim() || '#f59e0b';
+        const danger = s.getPropertyValue('--danger').trim() || '#ef4444';
+        const accent = s.getPropertyValue('--accent').trim() || '#7c3aed';
+        const fg = s.getPropertyValue('--text-primary').trim() || '#1e293b';
+        return { primary, success, warning, danger, accent, fg };
+    }
+
     init() {
         this.initNetworkMonitoring();
         this.initCharts();
@@ -107,7 +119,18 @@ class LabGuardCharts {
         canvas.style.display = 'block';
 
         const ctx = canvas.getContext('2d');
+        // helper to convert hex color to rgba string
+        function hexToRgba(hex, alpha) {
+            if (!hex) return `rgba(0,0,0,${alpha})`;
+            const h = hex.replace('#','').trim();
+            const bigint = parseInt(h.length === 3 ? h.split('').map(c=>c+ c).join('') : h, 16);
+            const r = (bigint >> 16) & 255;
+            const g = (bigint >> 8) & 255;
+            const b = bigint & 255;
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
         
+        const theme = this.getThemeColors();
         this.charts.tempHumidity = new Chart(ctx, {
             type: 'line',
             data: {
@@ -115,15 +138,15 @@ class LabGuardCharts {
                 datasets: [{
                     label: 'Temperature (°C)',
                     data: this.generateTempData(24),
-                    borderColor: '#ef4444',
-                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    borderColor: theme.danger,
+                    backgroundColor: hexToRgba(theme.danger, 0.12),
                     tension: 0.4,
                     yAxisID: 'y'
                 }, {
                     label: 'Humidity (%)',
                     data: this.generateHumidityData(24),
-                    borderColor: '#3b82f6',
-                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderColor: theme.primary,
+                    backgroundColor: hexToRgba(theme.primary, 0.1),
                     tension: 0.4,
                     yAxisID: 'y1'
                 }]
@@ -188,6 +211,7 @@ class LabGuardCharts {
 
         const ctx = canvas.getContext('2d');
         
+        const theme2 = this.getThemeColors();
         this.charts.gasLevels = new Chart(ctx, {
             type: 'line',
             data: {
@@ -195,20 +219,20 @@ class LabGuardCharts {
                 datasets: [{
                     label: 'CO2 (ppm)',
                     data: this.generateGasData(24, 400, 1000),
-                    borderColor: '#10b981',
-                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderColor: theme2.success,
+                    backgroundColor: hexToRgba(theme2.success, 0.12),
                     tension: 0.4
                 }, {
                     label: 'CO (ppm)',
                     data: this.generateGasData(24, 0, 50),
-                    borderColor: '#f59e0b',
-                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    borderColor: theme2.warning,
+                    backgroundColor: hexToRgba(theme2.warning, 0.12),
                     tension: 0.4
                 }, {
                     label: 'NH3 (ppm)',
                     data: this.generateGasData(24, 0, 25),
-                    borderColor: '#8b5cf6',
-                    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                    borderColor: theme2.accent,
+                    backgroundColor: hexToRgba(theme2.accent, 0.12),
                     tension: 0.4
                 }]
             },
@@ -252,6 +276,7 @@ class LabGuardCharts {
 
         const ctx = canvas.getContext('2d');
         
+        const theme3 = this.getThemeColors();
         this.charts.usage = new Chart(ctx, {
             type: 'doughnut',
             data: {
@@ -259,10 +284,10 @@ class LabGuardCharts {
                 datasets: [{
                     data: [65, 20, 10, 5],
                     backgroundColor: [
-                        '#3b82f6',
-                        '#10b981',
-                        '#f59e0b',
-                        '#ef4444'
+                        theme3.primary,
+                        theme3.success,
+                        theme3.warning,
+                        theme3.danger
                     ],
                     borderWidth: 2,
                     borderColor: '#ffffff'
