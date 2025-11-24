@@ -190,6 +190,71 @@ body::before {
     .main-layout { margin-left: 0; }
 }
 
+/* Mobile improvements */
+@media (max-width: 900px) {
+    .top-navbar {
+        padding: 0.5rem 1rem;
+        height: 60px;
+    }
+
+    .nav-left .brand-text { display: none; }
+
+    .nav-logo { width: 36px; height: 36px; }
+
+    .mobile-nav-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-right: 0.5rem;
+        border-radius: 8px;
+        background: transparent;
+        border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    /* Sidebar overlay when opened */
+    body.sidebar-open .sidebar {
+        display: block;
+        position: fixed;
+        left: 0;
+        top: var(--navbar-height);
+        bottom: 0;
+        width: 260px;
+        z-index: 13000;
+        transform: translateX(0);
+        transition: transform 280ms ease;
+    }
+
+    .sidebar {
+        transform: translateX(-120%);
+        transition: transform 280ms ease;
+    }
+
+    /* Dark translucent backdrop */
+    body.sidebar-open::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 12000;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+}
+
+/* Make buttons and inputs friendlier for touch */
+button, .btn-primary, .nav-btn {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+input, select, textarea {
+    touch-action: manipulation;
+}
+
 /* Video Background */
 .video-background {
     position: fixed;

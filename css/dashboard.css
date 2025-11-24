@@ -227,6 +227,20 @@ body {
     overflow-y: auto;
 }
 
+/* Make sidebar collapsible and responsive */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 260px;
+        height: calc(100vh - var(--navbar-height));
+        transform: translateX(-120%);
+        transition: transform 280ms ease;
+        box-shadow: 0 20px 60px rgba(2,6,23,0.5);
+    }
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+}
+
 .sidebar-header {
     padding: 1.5rem;
     border-bottom: 1px solid var(--border);
