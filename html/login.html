@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LabGuard 2.0 Login — Secure access to the IoT laboratory safety dashboard and real-time monitoring tools.">
+    <title>LabGuard 2.0 - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../css/login.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/theme.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline class="bg-video active">
+            <source src="../assets/1.mp4" type="video/mp4">
+        </video>
+        <video autoplay muted loop playsinline class="bg-video">
+            <source src="../assets/2.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Login Container -->
+    <div id="mainContent" class="login-container">
+        <div class="login-card">
+            <!-- Left Side - Logo and Branding -->
+            <div class="login-left">
+                <div class="logo-section">
+                    <div class="logo">
+                        <img src="../assets/logo.png" alt="LabGuard 2.0" class="logo-img">
+                        <span>LabGuard 2.0</span>
+                    </div>
+                    <p class="tagline">Smart IoT Lab Safety System</p>
+                </div>
+                
+                <div class="note-section">
+                    <div class="note">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Access the IoT-based laboratory safety monitoring system with real-time sensor data and automated safety responses.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Login Form -->
+            <div class="login-right">
+                <div class="form-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your account</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" placeholder=" " required>
+                            <label for="username" class="floating-label">Username</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder=" " required>
+                            <label for="password" class="floating-label">Password</label>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember Me
+                        </label>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <span>Login</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Success Popup -->
+    <div id="redirectPopup" class="popup-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="redirectPopupTitle">
+        <div class="popup-content">
+            <div class="popup-header">
+                <i class="fas fa-check-circle"></i>
+                <h3 id="redirectPopupTitle">Login Successful</h3>
+            </div>
+            <div class="popup-body">
+                <p>Redirecting to dashboard...</p>
+                <p>Welcome to LabGuard 2.0!</p>
+            </div>
+            <div class="popup-footer">
+                <button id="redirectOkBtn" class="btn-primary">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="../js/login.js"></script>
+</body>
+</html>

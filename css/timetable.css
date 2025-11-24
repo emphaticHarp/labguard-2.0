@@ -1,0 +1,311 @@
+/* ===== TIMETABLE STYLES ===== */
+
+/* Current Class Info */
+.current-class-info {
+    margin-bottom: 2rem;
+}
+
+.current-class-card {
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 2rem;
+    align-items: center;
+}
+
+.class-status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.class-status i {
+    font-size: 1.5rem;
+}
+
+.class-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.class-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.attendance-summary {
+    display: flex;
+    gap: 2rem;
+}
+
+.attendance-stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Timetable Grid */
+.timetable-container {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.timetable-grid {
+    display: grid;
+    grid-template-columns: 120px repeat(5, 1fr);
+    min-height: 400px;
+}
+
+.time-column {
+    background: var(--light-gray);
+    border-right: 1px solid var(--border);
+}
+
+.time-header {
+    padding: 1rem;
+    font-weight: 600;
+    text-align: center;
+    background: var(--primary);
+    color: white;
+    font-size: 0.9rem;
+}
+
+.time-slot {
+    padding: 1rem 0.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+}
+
+.day-column {
+    border-right: 1px solid var(--border);
+}
+
+.day-column:last-child {
+    border-right: none;
+}
+
+.day-header {
+    padding: 1rem;
+    font-weight: 600;
+    text-align: center;
+    background: var(--primary-light);
+    color: white;
+    font-size: 0.9rem;
+}
+
+.class-slot {
+    min-height: 60px;
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.class-slot:hover {
+    background: var(--light-gray);
+}
+
+.class-slot.occupied {
+    background: var(--gradient-primary);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.class-name {
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+}
+
+.class-teacher {
+    font-size: 0.7rem;
+    opacity: 0.8;
+}
+
+.class-code {
+    font-size: 0.7rem;
+    opacity: 0.6;
+    margin-top: 0.25rem;
+}
+
+/* Attendance Section */
+.attendance-section {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
+}
+
+.attendance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.attendance-header h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.attendance-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.attendance-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.attendance-entry {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    background: var(--light-gray);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--success);
+}
+
+.attendance-entry.late {
+    border-left-color: var(--warning);
+}
+
+.attendance-entry.absent {
+    border-left-color: var(--danger);
+}
+
+.attendance-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.attendance-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.student-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.student-id {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.attendance-time {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.attendance-status {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.attendance-status.present {
+    background: var(--gradient-success);
+    color: white;
+}
+
+.attendance-status.late {
+    background: var(--gradient-warning);
+    color: white;
+}
+
+.attendance-status.absent {
+    background: var(--gradient-danger);
+    color: white;
+}
+
+.rfid-uid {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+/* Responsive Design for Timetable */
+@media (max-width: 768px) {
+    .current-class-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .timetable-grid {
+        grid-template-columns: 80px repeat(5, 1fr);
+        font-size: 0.8rem;
+    }
+    
+    .attendance-entry {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 0.5rem;
+    }
+}

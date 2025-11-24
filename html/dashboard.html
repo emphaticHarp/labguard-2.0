@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LabGuard 2.0 Dashboard — Real-time laboratory safety monitoring, sensor data, controls, and analytics.">
+    <title>LabGuard 2.0 - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/monitoring.css">
+    <link rel="stylesheet" href="../css/timetable.css">
+    <link rel="stylesheet" href="../css/controls.css">
+    <link rel="stylesheet" href="../css/logs.css">
+    <link rel="stylesheet" href="../css/analytics.css">
+    <link rel="stylesheet" href="../css/settings.css">
+    <link rel="stylesheet" href="../css/modals.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../js/theme.js"></script>
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.5/dist/dotlottie-wc.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/charts.js"></script>
+    <script src="../js/notifications.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+    <!-- Page Loader -->
+    <div class="page-loader hidden" id="pageLoader">
+        <div class="page-loader-content">
+            <dotlottie-wc src="https://lottie.host/b9c84541-8e49-477d-a71e-21a15e5c06af/p9GNZgRea4.lottie" style="width: 300px;height: 300px" autoplay loop></dotlottie-wc>
+            <div class="page-loader-text">Loading Dashboard...</div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="top-navbar">
+        <div class="nav-left">
+            <div class="nav-brand">
+                <img src="../assets/logo.png" alt="LabGuard 2.0" class="nav-logo">
+                <span class="brand-text">LabGuard 2.0</span>
+            </div>
+            <div class="breadcrumb">
+                <span id="currentSection">Dashboard</span>
+            </div>
+        </div>
+        
+        <div class="nav-right">
+            <div class="nav-controls">
+                <div class="notification-container">
+                    <button class="nav-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationCount">3</span>
+                    </button>
+                    
+                    <!-- Notification Panel -->
+                    <div class="notification-panel hidden" id="notificationPanel">
+                        <div class="notification-header">
+                            <h3><i class="fas fa-bell"></i> Notifications</h3>
+                            <div class="notification-actions">
+                                <button class="btn-text" id="markAllRead">Mark all read</button>
+                                <button class="btn-text" id="clearAll">Clear all</button>
+                            </div>
+                        </div>
+                        
+                        <div class="notification-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="alerts">Alerts</button>
+                            <button class="filter-btn" data-filter="system">System</button>
+                            <button class="filter-btn" data-filter="access">Access</button>
+                        </div>
+                        
+                        <div class="notification-list" id="notificationList">
+                            <!-- Notifications will be populated by JavaScript -->
+                        </div>
+                        
+                        <div class="notification-footer">
+                            <button class="btn-secondary" id="viewAllNotifications">
+                                <i class="fas fa-list"></i> View All Notifications
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Dr. Sarah Johnson</span>
+                        <span class="user-role">Lab Administrator</span>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logoutBtn" aria-label="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+                <button class="nav-btn theme-toggle" id="themeToggle" aria-pressed="false" title="Toggle theme" aria-label="Toggle theme">
+                    <i class="fas fa-adjust"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout Container -->
+    <div class="main-layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Navigation</h3>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-section="monitoring">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Live Monitoring</span>
+                </li>
+                <li class="nav-item" data-section="timetable">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Timetable</span>
+                </li>
+                <li class="nav-item" data-section="controls">
+                    <i class="fas fa-sliders-h"></i>
+                    <span>Controls</span>
+                </li>
+                <li class="nav-item" data-section="logs">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Activity Logs</span>
+                </li>
+                <li class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </li>
+                <li class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-item">
+                        <div class="network-loader excellent" id="networkLoader" style="width: 20px; height: 16px; margin-right: 8px;"></div>
+                        <span id="networkText">System Online</span>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-wifi"></i>
+                        <span>Connected</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    <!-- Main Content Area -->
+    <main id="mainContent" class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h1>Dashboard Overview</h1>
+                        <p>Real-time laboratory safety monitoring</p>
+                    </div>
+                    <div class="header-right">
+                        <div class="quick-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="activeAlerts">0</span>
+                                <span class="stat-label">Active Alerts</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="systemUptime">99.9%</span>
+                                <span class="stat-label">Uptime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alert Panel -->
+                <div id="alertsPanel" class="alerts-panel"></div>
+
+                <!-- Main Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Left Column - Sensor Data -->
+                    <div class="grid-column left-column">
+                        <div class="column-header">
+                            <h2><i class="fas fa-sensors"></i> Sensor Monitoring</h2>
+                        </div>
+                        
+                        <div class="sensor-cards">
+                            <div class="sensor-card temperature-card">
+                                <div class="card-header">
+                                    <div class="card-icon">
+                                        <i class="fas fa-thermometer-half"></i>
+                                    </div>
+                                    <div class="card-title">
+                                        <h3>Temperature & Humidity</h3>
+                                        <span class="card-subtitle">Environmental Monitoring</span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <div class="sensor-readings">
+                                        <div class="reading-item">
+                                            <span class="reading-label">Temperature</span>
+                                            <span class="reading-value" id="temperature">25°C</span>
+                                        </div>
+                                        <div class="reading-item">
+                                            <span class="reading-label">Humidity</span>
+                                            <span class="reading-value" id="humidity">60%</span>
+                                        </div>
+                                    </div>
+                                    <div class="sensor-chart">
+                                        <canvas id="tempChart" width="300" height="100"></canvas>
+                                    </div>
+                                </div>
+                                <div class="status-indicator" id="tempStatus">Normal</div>
+                            </div>
+
+                            <div class="sensor-card gas-card">
+                                <div class="card-header">
+                                    <div class="card-icon">
+                                        <i class="fas fa-wind"></i>
+                                    </div>
+                                    <div class="card-title">
+                                        <h3>Gas Detection</h3>
+                                        <span class="card-subtitle">Air Quality Monitoring</span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <div class="gas-level">
+                                        <div class="level-display">
+                                            <span class="level-value" id="gasLevel">45</span>
+                                            <span class="level-unit">PPM</span>
+                                        </div>
+                                        <div class="level-bar">
+                                            <div class="level-progress" id="gasProgress"></div>
+                                        </div>
+                                    </div>
+                                    <div class="gas-status" id="gasStatus">Safe Level</div>
+                                </div>
+                            </div>
+
+                            <div class="sensor-card fire-card">
+                                <div class="card-header">
+                                    <div class="card-icon">
+                                        <i class="fas fa-fire"></i>
+                                    </div>
+                                    <div class="card-title">
+                                        <h3>Fire Detection</h3>
+                                        <span class="card-subtitle">Flame & Smoke Monitoring</span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <div class="fire-status">
+                                        <div class="status-display" id="fireDisplay">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <span>No Fire Detected</span>
+                                        </div>
+                                        <div class="risk-level">
+                                            <span class="risk-label">Risk Level:</span>
+                                            <span class="risk-value" id="fireRisk">Low</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sensor-card motion-card">
+                                <div class="card-header">
+                                    <div class="card-icon">
+                                        <i class="fas fa-running"></i>
+                                    </div>
+                                    <div class="card-title">
+                                        <h3>Motion Detection</h3>
+                                        <span class="card-subtitle">Activity Monitoring</span>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <div class="motion-status">
+                                        <div class="motion-indicator" id="motionIndicator">
+                                            <i class="fas fa-user-slash"></i>
+                                            <span>No Motion</span>
+                                        </div>
+                                        <div class="last-motion">
+                                            <span>Last Activity:</span>
+                                            <span id="lastMotion">2 hours ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column - Controls & Info -->
+                    <div class="grid-column right-column">
+                        <div class="column-header">
+                            <h2><i class="fas fa-control-panel"></i> Quick Controls</h2>
+                        </div>
+                        
+                        <div class="control-panel">
+                            <div class="control-group">
+                                <h3>Safety Devices</h3>
+                                <div class="device-controls">
+                                    <div class="device-control">
+                                        <div class="device-info">
+                                            <i class="fas fa-fan"></i>
+                                            <span>Exhaust Fan</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="exhaustFan">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="device-control">
+                                        <div class="device-info">
+                                            <i class="fas fa-volume-up"></i>
+                                            <span>Buzzer</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="buzzer">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="device-control">
+                                        <div class="device-info">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            <span>Alarm</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="alarm">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="device-control">
+                                        <div class="device-info">
+                                            <i class="fas fa-lightbulb"></i>
+                                            <span>Emergency Lights</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="emergencyLights">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h3>System Information</h3>
+                                <div class="system-info">
+                                    <div class="info-card">
+                                        <div class="info-header">
+                                            <i class="fas fa-microchip"></i>
+                                            <span>System Status</span>
+                                        </div>
+                                        <div class="info-content">
+                                            <div class="info-item">
+                                                <span class="info-label">Version:</span>
+                                                <span class="info-value">v1.0.0</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Uptime:</span>
+                                                <span class="info-value" id="systemUptimeDetail">24h 15m</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Cost:</span>
+                                                <span class="info-value">₹5,945</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <h3>Recent Activity</h3>
+                                <div class="recent-logs" id="recentLogs">
+                                    <!-- Recent activity items will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Monitoring Section -->
+            <section id="monitoring" class="content-section">
+                <div class="section-header">
+                    <h1>Live Monitoring</h1>
+                    <p>Real-time sensor data visualization and zone monitoring</p>
+                </div>
+
+                <!-- Zone Status Overview -->
+                <div class="zone-overview">
+                    <div class="zone-card" id="zoneA">
+                        <div class="zone-header">
+                            <h3><i class="fas fa-door-open"></i> Zone A - Entrance</h3>
+                            <span class="zone-status safe">Safe</span>
+                        </div>
+                        <div class="zone-sensors">
+                            <div class="sensor-item">
+                                <span class="sensor-name">Motion Detection</span>
+                                <span class="sensor-value" id="zoneA-motion">No Motion</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span class="sensor-name">RFID Access</span>
+                                <span class="sensor-value" id="zoneA-rfid">Ready</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="zone-card" id="zoneB">
+                        <div class="zone-header">
+                            <h3><i class="fas fa-flask"></i> Zone B - Main Lab</h3>
+                            <span class="zone-status safe">Safe</span>
+                        </div>
+                        <div class="zone-sensors">
+                            <div class="sensor-item">
+                                <span class="sensor-name">Temperature</span>
+                                <span class="sensor-value" id="zoneB-temp">25°C</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span class="sensor-name">Humidity</span>
+                                <span class="sensor-value" id="zoneB-humidity">60%</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span class="sensor-name">Air Quality (MQ-135)</span>
+                                <span class="sensor-value" id="zoneB-mq135">45 PPM</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span class="sensor-name">LPG (MQ-6)</span>
+                                <span class="sensor-value" id="zoneB-mq6">12 PPM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="zone-card" id="zoneC">
+                        <div class="zone-header">
+                            <h3><i class="fas fa-warehouse"></i> Zone C - Storage</h3>
+                            <span class="zone-status safe">Safe</span>
+                        </div>
+                        <div class="zone-sensors">
+                            <div class="sensor-item">
+                                <span class="sensor-name">Alcohol (MQ-3)</span>
+                                <span class="sensor-value" id="zoneC-mq3">8 PPM</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span class="sensor-name">CO (MQ-9)</span>
+                                <span class="sensor-value" id="zoneC-mq9">15 PPM</span>
+                            </div>
+                            <div class="sensor-item">
+                                <span class="sensor-name">Ozone (MQ-131)</span>
+                                <span class="sensor-value" id="zoneC-mq131">25 PPB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Charts -->
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Temperature & Humidity Trends</h3>
+                            <div class="chart-controls">
+                                <select id="tempChartRange">
+                                    <option value="1h">Last Hour</option>
+                                    <option value="6h">Last 6 Hours</option>
+                                    <option value="24h" selected>Last 24 Hours</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="tempHumidityChart" class="chart-canvas"></canvas>
+                            <div class="chart-placeholder loading" id="tempHumidityPlaceholder">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Loading Temperature & Humidity Data...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Gas Levels Monitoring</h3>
+                            <div class="chart-controls">
+                                <select id="gasChartRange">
+                                    <option value="1h">Last Hour</option>
+                                    <option value="6h">Last 6 Hours</option>
+                                    <option value="24h" selected>Last 24 Hours</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="gasLevelsChart" class="chart-canvas"></canvas>
+                            <div class="chart-placeholder loading" id="gasLevelsPlaceholder">
+                                <i class="fas fa-chart-area"></i>
+                                <span>Loading Gas Levels Data...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Data Stream -->
+                <div class="live-data-stream">
+                    <div class="stream-header">
+                        <h3><i class="fas fa-stream"></i> Live Data Stream</h3>
+                        <button id="pauseStream" class="btn-secondary">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                    </div>
+                    <div class="stream-content" id="liveDataStream">
+                        <!-- Live data entries will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <section id="timetable" class="content-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h1>Class Timetable</h1>
+                        <p>Laboratory schedule management and attendance tracking</p>
+                    </div>
+                    <div class="header-right">
+                        <button id="addClassBtn" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add Class
+                        </button>
+                        <button id="exportTimetableBtn" class="btn-secondary">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Current Class Info -->
+                <div class="current-class-info" id="currentClassInfo">
+                    <div class="current-class-card">
+                        <div class="class-status">
+                            <i class="fas fa-clock"></i>
+                            <span id="currentClassStatus">No Active Class</span>
+                        </div>
+                        <div class="class-details" id="currentClassDetails">
+                            <!-- Current class details will be populated here -->
+                        </div>
+                        <div class="attendance-summary">
+                            <div class="attendance-stat">
+                                <span class="stat-number" id="presentCount">0</span>
+                                <span class="stat-label">Present</span>
+                            </div>
+                            <div class="attendance-stat">
+                                <span class="stat-number" id="totalStudents">0</span>
+                                <span class="stat-label">Total</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timetable Grid -->
+                <div class="timetable-container">
+                    <div class="timetable-grid">
+                        <div class="time-column">
+                            <div class="time-header">Time</div>
+                            <div class="time-slot">09:00 - 10:00</div>
+                            <div class="time-slot">10:00 - 11:00</div>
+                            <div class="time-slot">11:00 - 12:00</div>
+                            <div class="time-slot">12:00 - 13:00</div>
+                            <div class="time-slot">14:00 - 15:00</div>
+                            <div class="time-slot">15:00 - 16:00</div>
+                            <div class="time-slot">16:00 - 17:00</div>
+                        </div>
+                        
+                        <div class="day-column" data-day="monday">
+                            <div class="day-header">Monday</div>
+                            <div class="class-slot" data-time="09:00"></div>
+                            <div class="class-slot" data-time="10:00"></div>
+                            <div class="class-slot" data-time="11:00"></div>
+                            <div class="class-slot" data-time="12:00"></div>
+                            <div class="class-slot" data-time="14:00"></div>
+                            <div class="class-slot" data-time="15:00"></div>
+                            <div class="class-slot" data-time="16:00"></div>
+                        </div>
+                        
+                        <div class="day-column" data-day="tuesday">
+                            <div class="day-header">Tuesday</div>
+                            <div class="class-slot" data-time="09:00"></div>
+                            <div class="class-slot" data-time="10:00"></div>
+                            <div class="class-slot" data-time="11:00"></div>
+                            <div class="class-slot" data-time="12:00"></div>
+                            <div class="class-slot" data-time="14:00"></div>
+                            <div class="class-slot" data-time="15:00"></div>
+                            <div class="class-slot" data-time="16:00"></div>
+                        </div>
+                        
+                        <div class="day-column" data-day="wednesday">
+                            <div class="day-header">Wednesday</div>
+                            <div class="class-slot" data-time="09:00"></div>
+                            <div class="class-slot" data-time="10:00"></div>
+                            <div class="class-slot" data-time="11:00"></div>
+                            <div class="class-slot" data-time="12:00"></div>
+                            <div class="class-slot" data-time="14:00"></div>
+                            <div class="class-slot" data-time="15:00"></div>
+                            <div class="class-slot" data-time="16:00"></div>
+                        </div>
+                        
+                        <div class="day-column" data-day="thursday">
+                            <div class="day-header">Thursday</div>
+                            <div class="class-slot" data-time="09:00"></div>
+                            <div class="class-slot" data-time="10:00"></div>
+                            <div class="class-slot" data-time="11:00"></div>
+                            <div class="class-slot" data-time="12:00"></div>
+                            <div class="class-slot" data-time="14:00"></div>
+                            <div class="class-slot" data-time="15:00"></div>
+                            <div class="class-slot" data-time="16:00"></div>
+                        </div>
+                        
+                        <div class="day-column" data-day="friday">
+                            <div class="day-header">Friday</div>
+                            <div class="class-slot" data-time="09:00"></div>
+                            <div class="class-slot" data-time="10:00"></div>
+                            <div class="class-slot" data-time="11:00"></div>
+                            <div class="class-slot" data-time="12:00"></div>
+                            <div class="class-slot" data-time="14:00"></div>
+                            <div class="class-slot" data-time="15:00"></div>
+                            <div class="class-slot" data-time="16:00"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Tracking -->
+                <div class="attendance-section">
+                    <div class="attendance-header">
+                        <h3><i class="fas fa-users"></i> RFID Attendance Tracking</h3>
+                        <div class="attendance-controls">
+                            <button id="simulateRFIDBtn" class="btn-secondary">
+                                <i class="fas fa-id-card"></i> Simulate RFID Scan
+                            </button>
+                            <button id="exportAttendanceBtn" class="btn-secondary">
+                                <i class="fas fa-file-excel"></i> Export Attendance
+                            </button>
+                        </div>
+                    </div>
+                    <div class="attendance-list" id="attendanceList">
+                        <!-- Attendance entries will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <section id="controls" class="content-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h1>Device Controls</h1>
+                        <p>Zone-based device management and 16-channel relay control</p>
+                    </div>
+                    <div class="header-right">
+                        <div class="control-mode">
+                            <label class="mode-switch">
+                                <input type="checkbox" id="autoMode" checked>
+                                <span class="mode-slider"></span>
+                            </label>
+                            <span class="mode-label">Auto Mode</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Controls -->
+                <div class="emergency-controls">
+                    <div class="emergency-header">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Emergency Controls</h3>
+                    </div>
+                    <div class="emergency-buttons">
+                        <button id="emergencyStopBtn" class="emergency-btn stop">
+                            <i class="fas fa-stop"></i>
+                            Emergency Stop
+                        </button>
+                        <button id="evacuateBtn" class="emergency-btn evacuate">
+                            <i class="fas fa-running"></i>
+                            Evacuate Lab
+                        </button>
+                        <button id="resetSystemBtn" class="emergency-btn reset">
+                            <i class="fas fa-redo"></i>
+                            Reset System
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Zone Controls -->
+                <div class="zone-controls">
+                    <!-- Zone A Controls -->
+                    <div class="zone-control-card">
+                        <div class="zone-control-header">
+                            <h3><i class="fas fa-door-open"></i> Zone A - Entrance Controls</h3>
+                            <span class="zone-control-status" id="zoneAStatus">Normal</span>
+                        </div>
+                        <div class="control-grid">
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Entrance Lights</span>
+                                    <small>Relay 1</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay1">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-lock"></i>
+                                    <span>Access Control</span>
+                                    <small>Relay 2</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay2">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zone B Controls -->
+                    <div class="zone-control-card">
+                        <div class="zone-control-header">
+                            <h3><i class="fas fa-flask"></i> Zone B - Main Lab Controls</h3>
+                            <span class="zone-control-status" id="zoneBStatus">Normal</span>
+                        </div>
+                        <div class="control-grid">
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-fan"></i>
+                                    <span>Exhaust Fan 1</span>
+                                    <small>Relay 3</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay3">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-fan"></i>
+                                    <span>Exhaust Fan 2</span>
+                                    <small>Relay 4</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay4">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Lab Lights</span>
+                                    <small>Relay 5</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay5">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-snowflake"></i>
+                                    <span>Cooling System</span>
+                                    <small>Relay 6</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay6">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Zone C Controls -->
+                    <div class="zone-control-card">
+                        <div class="zone-control-header">
+                            <h3><i class="fas fa-warehouse"></i> Zone C - Storage Controls</h3>
+                            <span class="zone-control-status" id="zoneCStatus">Normal</span>
+                        </div>
+                        <div class="control-grid">
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-fan"></i>
+                                    <span>Storage Ventilation</span>
+                                    <small>Relay 7</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay7">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-thermometer-half"></i>
+                                    <span>Temperature Control</span>
+                                    <small>Relay 8</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay8">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Safety & Alert Controls -->
+                    <div class="zone-control-card">
+                        <div class="zone-control-header">
+                            <h3><i class="fas fa-shield-alt"></i> Safety & Alert Systems</h3>
+                            <span class="zone-control-status" id="safetyStatus">Ready</span>
+                        </div>
+                        <div class="control-grid">
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-volume-up"></i>
+                                    <span>Buzzer</span>
+                                    <small>Relay 9</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay9">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Alarm System</span>
+                                    <small>Relay 10</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay10">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Emergency Lights</span>
+                                    <small>Relay 11</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay11">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-fire-extinguisher"></i>
+                                    <span>Fire Suppression</span>
+                                    <small>Relay 12</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay12">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backup Systems -->
+                    <div class="zone-control-card">
+                        <div class="zone-control-header">
+                            <h3><i class="fas fa-battery-half"></i> Backup & Auxiliary Systems</h3>
+                            <span class="zone-control-status" id="backupStatus">Standby</span>
+                        </div>
+                        <div class="control-grid">
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-plug"></i>
+                                    <span>Backup Power</span>
+                                    <small>Relay 13</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay13">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-water"></i>
+                                    <span>Water Pump</span>
+                                    <small>Relay 14</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay14">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>Auxiliary 1</span>
+                                    <small>Relay 15</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay15">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <div class="control-info">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>Auxiliary 2</span>
+                                    <small>Relay 16</small>
+                                </div>
+                                <label class="control-switch">
+                                    <input type="checkbox" id="relay16">
+                                    <span class="control-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relay Status Overview -->
+                <div class="relay-status-overview">
+                    <div class="status-header">
+                        <h3><i class="fas fa-microchip"></i> 16-Channel Relay Status</h3>
+                    </div>
+                    <div class="relay-grid" id="relayStatusGrid">
+                        <!-- Relay status indicators will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <section id="logs" class="content-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h1>Activity Logs</h1>
+                        <p>Comprehensive system event tracking and analysis</p>
+                    </div>
+                    <div class="header-right">
+                        <button id="clearLogsBtn" class="btn-secondary">
+                            <i class="fas fa-trash"></i> Clear Logs
+                        </button>
+                        <button id="exportLogsBtn" class="btn-primary">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Log Filters -->
+                <div class="log-filters">
+                    <div class="filter-group">
+                        <label>Filter by Type:</label>
+                        <select id="logTypeFilter">
+                            <option value="all">All Types</option>
+                            <option value="sensor">Sensor Events</option>
+                            <option value="device">Device Control</option>
+                            <option value="access">Access Control</option>
+                            <option value="alert">Alerts</option>
+                            <option value="system">System Events</option>
+                            <option value="error">Errors</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Filter by Zone:</label>
+                        <select id="logZoneFilter">
+                            <option value="all">All Zones</option>
+                            <option value="zoneA">Zone A - Entrance</option>
+                            <option value="zoneB">Zone B - Main Lab</option>
+                            <option value="zoneC">Zone C - Storage</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Date Range:</label>
+                        <input type="date" id="logDateFrom">
+                        <span>to</span>
+                        <input type="date" id="logDateTo">
+                    </div>
+                    <div class="filter-group">
+                        <button id="applyFiltersBtn" class="btn-secondary">
+                            <i class="fas fa-filter"></i> Apply Filters
+                        </button>
+                        <button id="resetFiltersBtn" class="btn-secondary">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Log Statistics -->
+                <div class="log-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon sensor">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="sensorEventsCount">0</span>
+                            <span class="stat-label">Sensor Events</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon device">
+                            <i class="fas fa-toggle-on"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="deviceEventsCount">0</span>
+                            <span class="stat-label">Device Controls</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon alert">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="alertEventsCount">0</span>
+                            <span class="stat-label">Alerts</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon access">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="accessEventsCount">0</span>
+                            <span class="stat-label">Access Events</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Log Entries -->
+                <div class="logs-container">
+                    <div class="logs-header">
+                        <div class="log-column timestamp">Timestamp</div>
+                        <div class="log-column type">Type</div>
+                        <div class="log-column zone">Zone</div>
+                        <div class="log-column message">Message</div>
+                        <div class="log-column severity">Severity</div>
+                        <div class="log-column user">User</div>
+                    </div>
+                    <div class="logs-list" id="logsList">
+                        <!-- Log entries will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Log Pagination -->
+                <div class="log-pagination">
+                    <button id="prevPageBtn" class="btn-secondary" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <span class="page-info">
+                        Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+                        (<span id="totalLogs">0</span> entries)
+                    </span>
+                    <button id="nextPageBtn" class="btn-secondary" disabled>
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section id="analytics" class="content-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h1>Analytics Dashboard</h1>
+                        <p>Data insights, trends, and predictive analysis</p>
+                    </div>
+                    <div class="header-right">
+                        <select id="analyticsTimeRange">
+                            <option value="24h">Last 24 Hours</option>
+                            <option value="7d" selected>Last 7 Days</option>
+                            <option value="30d">Last 30 Days</option>
+                            <option value="90d">Last 90 Days</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Analytics Overview -->
+                <div class="analytics-overview">
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h3><i class="fas fa-chart-line"></i> System Performance</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="performance-metrics">
+                                <div class="metric">
+                                    <span class="metric-value" id="systemUptime">99.2%</span>
+                                    <span class="metric-label">Uptime</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value" id="avgResponseTime">48ms</span>
+                                    <span class="metric-label">Avg Response</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value" id="totalAlerts">23</span>
+                                    <span class="metric-label">Total Alerts</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h3><i class="fas fa-users"></i> Usage Statistics</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="chart-container" style="height: 150px;">
+                                <canvas id="usageChart" class="chart-canvas"></canvas>
+                                <div class="chart-placeholder loading" id="usagePlaceholder">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>Loading Usage Statistics...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="analytics-header">
+                            <h3><i class="fas fa-thermometer-half"></i> Environmental Trends</h3>
+                        </div>
+                        <div class="analytics-content">
+                            <div class="chart-container" style="height: 150px;">
+                                <canvas id="environmentalTrendsChart" class="chart-canvas"></canvas>
+                                <div class="chart-placeholder loading" id="environmentalPlaceholder">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Loading Environmental Trends...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Analytics -->
+                <div class="detailed-analytics">
+                    <div class="analytics-section">
+                        <h3>Sensor Performance Analysis</h3>
+                        <div class="sensor-analytics">
+                            <div class="chart-container">
+                                <canvas id="sensorPerformanceChart" class="chart-canvas"></canvas>
+                                <div class="chart-placeholder loading" id="sensorPerformancePlaceholder">
+                                    <i class="fas fa-chart-pie"></i>
+                                    <span>Loading Sensor Performance Data...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-section">
+                        <h3>Alert Frequency & Patterns</h3>
+                        <div class="alert-analytics">
+                            <div class="chart-container">
+                                <canvas id="alertPatternChart" class="chart-canvas"></canvas>
+                                <div class="chart-placeholder loading" id="alertPatternPlaceholder">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>Loading Alert Pattern Data...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-section">
+                        <h3>Energy Consumption</h3>
+                        <div class="energy-analytics">
+                            <div class="chart-container">
+                                <canvas id="energyChart" class="chart-canvas"></canvas>
+                                <div class="chart-placeholder loading" id="energyPlaceholder">
+                                    <i class="fas fa-chart-area"></i>
+                                    <span>Loading Energy Consumption Data...</span>
+                                </div>
+                            </div>
+                            <div class="energy-stats">
+                                <div class="energy-stat">
+                                    <span class="stat-value">7.25W</span>
+                                    <span class="stat-label">Current Usage</span>
+                                </div>
+                                <div class="energy-stat">
+                                    <span class="stat-value">₹1,247</span>
+                                    <span class="stat-label">Monthly Cost</span>
+                                </div>
+                                <div class="energy-stat">
+                                    <span class="stat-value">-12%</span>
+                                    <span class="stat-label">vs Last Month</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <div class="section-header">
+                    <div class="header-left">
+                        <h1>System Settings</h1>
+                        <p>Configure system parameters and user preferences</p>
+                    </div>
+                </div>
+
+                <!-- Settings Tabs -->
+                <div class="settings-tabs">
+                    <button class="settings-tab" data-tab="thresholds">
+                        <i class="fas fa-sliders-h"></i> Sensor Thresholds
+                    </button>
+                    <button class="settings-tab" data-tab="system">
+                        <i class="fas fa-cog"></i> System Configuration
+                    </button>
+                    <button class="settings-tab active" data-tab="users">
+                        <i class="fas fa-users"></i> User Management
+                    </button>
+                    <button class="settings-tab" data-tab="network">
+                        <i class="fas fa-wifi"></i> Network Settings
+                    </button>
+                </div>
+
+                <!-- Sensor Thresholds Tab -->
+                <div class="settings-content hidden" id="thresholds-tab">
+                    <div class="settings-section">
+                        <h3><i class="fas fa-thermometer-half"></i> Temperature & Humidity Thresholds</h3>
+                        <div class="threshold-grid">
+                            <div class="threshold-item">
+                                <label>Maximum Temperature (°C):</label>
+                                <input type="number" id="maxTemp" value="35" min="20" max="50" step="0.1">
+                                <span class="threshold-unit">°C</span>
+                            </div>
+                            <div class="threshold-item">
+                                <label>Minimum Temperature (°C):</label>
+                                <input type="number" id="minTemp" value="15" min="0" max="30" step="0.1">
+                                <span class="threshold-unit">°C</span>
+                            </div>
+                            <div class="threshold-item">
+                                <label>Maximum Humidity (%):</label>
+                                <input type="number" id="maxHumidity" value="80" min="30" max="100" step="1">
+                                <span class="threshold-unit">%</span>
+                            </div>
+                            <div class="threshold-item">
+                                <label>Minimum Humidity (%):</label>
+                                <input type="number" id="minHumidity" value="30" min="10" max="70" step="1">
+                                <span class="threshold-unit">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3><i class="fas fa-wind"></i> Gas Sensor Thresholds</h3>
+                        <div class="threshold-grid">
+                            <div class="threshold-item">
+                                <label>Air Quality (MQ-135) - PPM:</label>
+                                <input type="number" id="mq135Threshold" value="100" min="50" max="500" step="5">
+                                <span class="threshold-unit">PPM</span>
+                            </div>
+                            <div class="threshold-item">
+                                <label>LPG (MQ-6) - PPM:</label>
+                                <input type="number" id="mq6Threshold" value="200" min="50" max="1000" step="10">
+                                <span class="threshold-unit">PPM</span>
+                            </div>
+                            <div class="threshold-item">
+                                <label>Alcohol (MQ-3) - PPM:</label>
+                                <input type="number" id="mq3Threshold" value="50" min="10" max="200" step="5">
+                                <span class="threshold-unit">PPM</span>
+                            </div>
+                            <div class="threshold-item">
+                                <label>CO (MQ-9) - PPM:</label>
+                                <input type="number" id="mq9Threshold" value="100" min="20" max="500" step="10">
+                                <span class="threshold-unit">PPM</span>
+                            </div>
+                            <div class="threshold-item">
+                                <label>Ozone (MQ-131) - PPB:</label>
+                                <input type="number" id="mq131Threshold" value="50" min="10" max="200" step="5">
+                                <span class="threshold-unit">PPB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Configuration Tab -->
+                <div class="settings-content hidden" id="system-tab">
+                    <div class="settings-section">
+                        <h3><i class="fas fa-clock"></i> System Timing</h3>
+                        <div class="config-grid">
+                            <div class="config-item">
+                                <label>Sensor Update Interval (seconds):</label>
+                                <input type="number" id="sensorInterval" value="5" min="1" max="60">
+                            </div>
+                            <div class="config-item">
+                                <label>Dashboard Refresh Rate (ms):</label>
+                                <input type="number" id="dashboardRefresh" value="1000" min="500" max="10000" step="100">
+                            </div>
+                            <div class="config-item">
+                                <label>Alert Timeout (minutes):</label>
+                                <input type="number" id="alertTimeout" value="5" min="1" max="60">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3><i class="fas fa-database"></i> Data Management</h3>
+                        <div class="config-grid">
+                            <div class="config-item">
+                                <label>Log Retention (days):</label>
+                                <input type="number" id="logRetention" value="30" min="7" max="365">
+                            </div>
+                            <div class="config-item">
+                                <label>Auto Backup:</label>
+                                <label class="config-switch">
+                                    <input type="checkbox" id="autoBackup" checked>
+                                    <span class="config-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3><i class="fas fa-info-circle"></i> System Information</h3>
+                        <div class="system-info-grid">
+                            <div class="info-item">
+                                <span class="info-label">System Version:</span>
+                                <span class="info-value">LabGuard 2.0 v1.0.0</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Hardware Cost:</span>
+                                <span class="info-value">₹5,945</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Power Consumption:</span>
+                                <span class="info-value">7.25W</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">ESP32 Firmware:</span>
+                                <span class="info-value">v2.0.1</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">ESP8266 Firmware:</span>
+                                <span class="info-value">v1.8.3</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Last Calibration:</span>
+                                <span class="info-value" id="lastCalibration">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Management Tab -->
+                <div class="settings-content" id="users-tab">
+                    <!-- User Profile ID Card -->
+                    <div class="profile-id-card">
+                        <div class="id-card-header">
+                            <div class="id-card-logo">
+                                <img src="../assets/logo.png" alt="LabGuard 2.0" class="id-logo">
+                                <span class="id-title">LabGuard 2.0</span>
+                            </div>
+                            <div class="id-card-type">STAFF ID</div>
+                        </div>
+                        
+                        <div class="id-card-body">
+                            <div class="profile-photo">
+                                <div class="profile-avatar" id="profileAvatar">
+                                    <i class="fas fa-user" id="defaultAvatar"></i>
+                                    <img id="profileImage" class="profile-image hidden" alt="Profile Photo">
+                                </div>
+                                <div class="photo-upload-overlay" id="photoUploadOverlay">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Upload Photo</span>
+                                </div>
+                                <input type="file" id="photoUpload" accept="image/*" class="photo-input hidden">
+                            </div>
+                            
+                            <div class="profile-info">
+                                <h2 class="profile-name" id="profileName">Dr. Sarah Johnson</h2>
+                                <div class="profile-role" id="profileRole">Lab Administrator</div>
+                                
+                                <div class="profile-details">
+                                    <div class="detail-item">
+                                        <span class="detail-label">Employee ID:</span>
+                                        <span class="detail-value" id="employeeId">EMP-2024-001</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Department:</span>
+                                        <span class="detail-value" id="department">Laboratory Safety</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Email:</span>
+                                        <span class="detail-value" id="profileEmail">sarah.johnson@labguard.com</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Phone:</span>
+                                        <span class="detail-value" id="profilePhone">+1-555-0123</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Access Level:</span>
+                                        <span class="detail-value access-level admin" id="accessLevel">Administrator</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="id-card-footer">
+                            <div class="barcode">
+                                <div class="barcode-lines">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="barcode-number">EMP2024001</div>
+                            </div>
+                            
+                            <div class="id-card-validity">
+                                <div class="validity-item">
+                                    <span class="validity-label">Issued:</span>
+                                    <span class="validity-date" id="issuedDate">Jan 15, 2024</span>
+                                </div>
+                                <div class="validity-item">
+                                    <span class="validity-label">Expires:</span>
+                                    <span class="validity-date" id="expiryDate">Jan 15, 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="edit-profile-btn" id="editProfileBtn">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                        
+                        <button class="remove-photo-btn hidden" id="removePhotoBtn" onclick="removeProfilePhoto()">
+                            <i class="fas fa-trash"></i> Remove Photo
+                        </button>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3><i class="fas fa-id-card"></i> RFID Access Management</h3>
+                        <div class="rfid-management">
+                            <div class="rfid-controls">
+                                <button id="addRFIDBtn" class="btn-primary">
+                                    <i class="fas fa-plus"></i> Add RFID Card
+                                </button>
+                                <button id="scanRFIDBtn" class="btn-secondary">
+                                    <i class="fas fa-id-card"></i> Scan New Card
+                                </button>
+                            </div>
+                            <div class="rfid-list" id="rfidList">
+                                <!-- RFID cards will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Settings Tab -->
+                <div class="settings-content hidden" id="network-tab">
+                    <div class="settings-section">
+                        <h3><i class="fas fa-wifi"></i> Wi-Fi Configuration</h3>
+                        <div class="network-info">
+                            <div class="network-status">
+                                <div class="status-item">
+                                    <span class="status-label">Connection Status:</span>
+                                    <span class="status-value connected">Connected</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Network SSID:</span>
+                                    <span class="status-value">LabGuard_Network</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">IP Address:</span>
+                                    <span class="status-value">192.168.1.100</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Signal Strength:</span>
+                                    <span class="status-value">-45 dBm (Excellent)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3><i class="fas fa-server"></i> Communication Settings</h3>
+                        <div class="config-grid">
+                            <div class="config-item">
+                                <label>TCP Port:</label>
+                                <input type="number" id="tcpPort" value="8080" min="1000" max="65535">
+                            </div>
+                            <div class="config-item">
+                                <label>mDNS Hostname:</label>
+                                <input type="text" id="mdnsHostname" value="labguard.local">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notifications (moved near end for accessibility) -->
+
+    <!-- Add Class Modal -->
+    <div id="addClassModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="addClassModalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="addClassModalTitle"><i class="fas fa-plus"></i> Add New Class</h3>
+                <button class="close-btn" id="closeClassModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addClassForm" class="modal-body">
+                <div class="form-group">
+                    <label>Class Name:</label>
+                    <input type="text" id="className" placeholder="e.g., Organic Chemistry Lab" required>
+                </div>
+                <div class="form-group">
+                    <label>Teacher/Instructor:</label>
+                    <input type="text" id="classTeacher" placeholder="e.g., Dr. Smith" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject Code:</label>
+                    <input type="text" id="subjectCode" placeholder="e.g., CHEM301" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Day:</label>
+                        <select id="classDay" required>
+                            <option value="">Select Day</option>
+                            <option value="monday">Monday</option>
+                            <option value="tuesday">Tuesday</option>
+                            <option value="wednesday">Wednesday</option>
+                            <option value="thursday">Thursday</option>
+                            <option value="friday">Friday</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Time:</label>
+                        <select id="classTime" required>
+                            <option value="">Select Time</option>
+                            <option value="09:00">09:00 - 10:00</option>
+                            <option value="10:00">10:00 - 11:00</option>
+                            <option value="11:00">11:00 - 12:00</option>
+                            <option value="12:00">12:00 - 13:00</option>
+                            <option value="14:00">14:00 - 15:00</option>
+                            <option value="15:00">15:00 - 16:00</option>
+                            <option value="16:00">16:00 - 17:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Expected Students:</label>
+                    <input type="number" id="expectedStudents" placeholder="25" min="1" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Lab Requirements:</label>
+                    <textarea id="labRequirements" placeholder="Special equipment or safety requirements..."></textarea>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" id="cancelClassBtn" class="btn-secondary">Cancel</button>
+                <button type="submit" form="addClassForm" class="btn-primary">Add Class</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RFID Scan Modal -->
+    <div id="rfidScanModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rfidScanModalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="rfidScanModalTitle"><i class="fas fa-id-card"></i> RFID Card Registration</h3>
+                <button class="close-btn" id="closeRFIDModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="rfid-scan-area">
+                    <div class="scan-animation">
+                        <div class="scan-line"></div>
+                        <i class="fas fa-id-card scan-icon"></i>
+                    </div>
+                    <p class="scan-instruction">Place RFID card near the reader...</p>
+                    <div class="scan-status" id="scanStatus">Waiting for card...</div>
+                </div>
+                <form id="rfidForm" class="rfid-form hidden">
+                    <div class="form-group">
+                        <label>Card UID:</label>
+                        <input type="text" id="cardUID" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Student Name:</label>
+                        <input type="text" id="studentName" placeholder="Enter student name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Student ID:</label>
+                        <input type="text" id="studentID" placeholder="Enter student ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Access Level:</label>
+                        <select id="accessLevel" required>
+                            <option value="student">Student</option>
+                            <option value="instructor">Instructor</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cancelRFIDBtn" class="btn-secondary">Cancel</button>
+                <button type="button" id="simulateCardBtn" class="btn-secondary">Simulate Card</button>
+                <button type="submit" form="rfidForm" id="registerCardBtn" class="btn-primary hidden">Register Card</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Details Modal -->
+    <div id="alertModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="alertModalTitle"><i class="fas fa-exclamation-triangle"></i> Alert Details</h3>
+                <button class="close-btn" id="closeAlertModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="alertModalBody">
+                <!-- Alert details will be populated here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="acknowledgeAlertBtn" class="btn-primary">Acknowledge</button>
+                <button type="button" id="closeAlertBtn" class="btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Confirmation Modal -->
+    <div id="emergencyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="emergencyModalTitle">
+        <div class="modal-content emergency">
+            <div class="modal-header">
+                <h3 id="emergencyModalTitle"><i class="fas fa-exclamation-triangle"></i> Emergency Action Confirmation</h3>
+            </div>
+            <div class="modal-body">
+                <div class="emergency-warning">
+                    <i class="fas fa-warning"></i>
+                    <p id="emergencyMessage">Are you sure you want to perform this emergency action?</p>
+                </div>
+                <div class="emergency-countdown">
+                    <span>Auto-confirm in: <span id="countdownTimer">10</span> seconds</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="confirmEmergencyBtn" class="btn-danger">Confirm</button>
+                <button type="button" id="cancelEmergencyBtn" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="fab" id="emergencyFab" title="Emergency Actions" aria-label="Emergency Actions">
+        <i class="fas fa-exclamation-triangle"></i>
+    </button>
+
+    <!-- Toast Notifications (aria-live for screen readers) -->
+    <div id="toastContainer" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

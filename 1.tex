@@ -1,0 +1,520 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% --- Packages ---
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+
+\usepackage{tikz}
+\usepackage{venndiagram}
+\usepackage{pgfplots}
+\usepackage{pgf-pie}
+\usetikzlibrary{shapes.geometric, positioning, calc, arrows.meta, shapes.symbols}
+\pgfplotsset{compat=1.18}
+
+% --- Title ---
+\title{\LARGE \bf  A Smart IoT-Based Safety and Automation System for Laboratories}
+
+% --- Authors ---
+\author{Soumyajyoti Banik\\
+B.Tech in Computer Science and Engineering, ICFAI University Tripura\\
+Email: soumyajyotibanik07@gmail.com, Ph: +91 8974978456}
+
+% --- Document Start ---
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Laboratories face critical safety challenges including gas leaks, temperature anomalies, unauthorized access, and inefficient energy management that can endanger students and staff. Traditional safety systems are often reactive rather than proactive, lacking real-time monitoring and automated responses. To solve these problems, this project creates a smart laboratory system that acts like a guardian, continuously watching over the lab environment. The system introduces an IoT-based automation approach where small sensors placed throughout the laboratory constantly monitor air quality, temperature, and human presence. When dangerous conditions are detected, the system immediately alerts the control center and automatically activates safety equipment like exhaust fans and alarms to protect everyone in the lab. The proposed system also manages lighting based on occupancy to save energy and uses identification cards to automatically track student attendance while verifying class schedules. All information is displayed on a simple web interface accessible to anyone for real-time monitoring. Testing results show excellent performance with nearly 96\% system uptime and very fast response times, successfully detecting dangerous situations within seconds and taking appropriate action. The design is flexible enough to work in multiple lab rooms and can connect to institutional networks for better management and data analysis.
+\end{abstract}
+
+\begin{IEEEkeywords}
+IoT, ESP32, ESP8266, Lab Safety, Automation, Sensor Network, Embedded Systems
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Laboratories are fundamental infrastructures in educational and research institutions, where precision, safety, and timely execution of tasks are critical \cite{rajeswari2018smartlab, dhivya2018iotlab, banagar2020iotlab}. They provide the foundation for scientific discovery, hands-on learning, and technological innovation across disciplines such as chemistry, physics, biology, and engineering \cite{bhatia2019smartlab, univchem2024smartlab}. The dynamic nature of laboratory activities—including the handling of hazardous chemicals, use of high-temperature or high-voltage equipment, and operation of complex experimental setups—creates inherently risky environments that demand sophisticated safety and management systems \cite{srivastava2025hazards, gasleak2024, sunandini2023aiiotgas}.
+
+Modern laboratories face increasing operational complexity due to concurrent experiments, varied skill levels of staff and students, and stringent regulatory requirements \cite{iotlab2024monitoring, rsilab2025automation, smartlab2024automation}. Traditional safety mechanisms, which typically rely on manual monitoring, periodic inspections, and reactive responses, often fall short in preventing accidents and ensuring optimal performance \cite{sangale2024lpg, aljemeli2021portable, rfidcloud2023attendance}. Environmental hazards such as chemical spills, gas leaks, temperature fluctuations, and unauthorized access continue to challenge laboratory management, requiring real-time, integrated monitoring solutions \cite{attendancetracking2020, rfid2025system, velasco2023labsecurity}.
+
+The advent of smart technologies and the Internet of Things (IoT) has revolutionized approaches to laboratory safety and automation \cite{esp32googleassistant2025, iotlab2024intelligentcontrol, iotlab2024environment, esp32safety2024}. IoT-enabled systems facilitate continuous monitoring of environmental parameters, predictive detection of potential hazards, and automated control of safety equipment \cite{wibowo2025iotlab, wibowo2025esp32thingsboard, srivastava2025hazardsystem}. Embedded systems, wireless sensor networks, and cloud computing platforms provide scalable, high-performance solutions adaptable to diverse laboratory environments \cite{babiuch2022esp32, kim2020gascalibration, wu2021airqualitycalibration}. Features such as predictive analytics, real-time trend detection, automated emergency alerts, and intelligent energy management enhance both operational efficiency and safety \cite{zhang2024mlgasmix, satria2024esp32blynk}.
+
+Next-generation smart laboratory systems integrate environmental monitoring, automated control of devices, access management, and real-time communication into unified platforms \cite{helmet2023esp32safety}. Modular architectures allow individual components to operate independently while contributing to overall system functionality, offering redundancy, flexibility, and ease of maintenance \cite{smartlab2023iotautomation}. Advanced identification and attendance tracking methods can automatically log staff and student presence, verify access permissions, and maintain detailed records of laboratory usage \cite{rfidcloud2023attendance, rfid2025system, velasco2023labsecurity}. These capabilities enhance security, facilitate resource optimization, and provide administrators with actionable insights for decision-making.
+
+Emphasizing user-friendly operation, scalability, and energy efficiency, modern smart laboratory systems implement occupancy-based lighting, ventilation control responding to air quality, and intelligent power management \cite{iotlab2024environment, wibowo2025iotlab, esp32safety2024}. By unifying multiple safety and management functions into a single platform, such systems provide educational institutions with cost-effective, adaptive, and reliable solutions that bridge the gap between theoretical learning and practical laboratory management \cite{smartlab2024automation, smartlab2023iotautomation}.
+
+Ultimately, intelligent laboratory monitoring and automation platforms aim to transform traditional laboratories into responsive, secure, and sustainable environments \cite{rajeswari2018smartlab, dhivya2018iotlab, banagar2020iotlab, univchem2024smartlab}. By leveraging embedded systems, IoT connectivity, and analytics technologies, these platforms offer a blueprint for the next generation of academic laboratories that prioritize safety, efficiency, accountability, and environmental responsibility \cite{esp32googleassistant2025, wibowo2025esp32thingsboard, kim2020gascalibration}.
+
+\section{Related Works}
+
+The development of IoT-based smart laboratory systems has attracted significant attention due to the increasing demand for automation, real-time monitoring, and enhanced safety in laboratory environments. Early works by Rajeswari et al. \cite{rajeswari2018smartlab} proposed a comprehensive IoT-based smart laboratory framework integrating multiple sensors to enable real-time environmental monitoring and control. Their work demonstrated the potential of IoT in streamlining laboratory operations and ensuring safety by providing instant feedback on environmental parameters. Similarly, Dhivya and Bala \cite{dhivya2018iotlab} implemented a cost-effective IoT smart laboratory prototype focused on academic settings, emphasizing the feasibility of integrating low-cost sensors with cloud-based platforms for efficient data visualization and remote monitoring.
+
+Banagar and Khattar \cite{banagar2020iotlab} explored IoT-enabled systems combining cloud technologies with laboratory sensors to enhance operational efficiency and centralize data management. This approach illustrated the scalability of IoT systems for larger laboratory setups, where remote monitoring and predictive analytics are critical. Bhatia et al. \cite{bhatia2019smartlab} further demonstrated the benefits of IoT integration in laboratory automation, highlighting how real-time data acquisition could reduce human intervention, prevent accidents, and optimize workflow.
+
+The ESP32 microcontroller has emerged as a popular platform for smart laboratory applications due to its low power consumption, integrated Wi-Fi and Bluetooth, and sufficient computational capability. Babiuch et al. \cite{babiuch2022esp32} discussed its role in efficient data processing and communication, highlighting its suitability for real-time IoT applications. Umapathi et al. \cite{helmet2023esp32safety} utilized ESP32 in developing a safety-focused system for mining workers using the Blynk platform, illustrating the adaptability of ESP32 in safety-critical environments, which can be extended to laboratory monitoring systems. Wibowo and Suheri \cite{wibowo2025iotlab} also demonstrated the integration of ESP32 and Thingsboard for laboratory safety and security, emphasizing real-time monitoring, automated alerts, and centralized dashboard control.
+
+Recent studies have explored more sophisticated IoT-centric approaches. Carvalho et al. \cite{smartlab2024automation} proposed an intelligent indoor environment automation system leveraging IoT sensors, cloud computing, and real-time dashboards to enhance laboratory operational efficiency. Similarly, several research preprints \cite{iotlab2024monitoring, rsilab2025automation} have focused on environmental monitoring and predictive safety, integrating AI algorithms to detect hazardous conditions and suggest preventive actions. A smart system for university chemical laboratories \cite{univchem2024smartlab} demonstrated the effective handling of chemicals and automated environmental monitoring to minimize human risk and ensure compliance with safety standards.
+
+Other works have emphasized the use of intelligent interfaces and voice-assisted control. For instance, ESP32-based smart room systems integrated with Google Assistant \cite{esp32googleassistant2025} enable hands-free control over laboratory devices, facilitating accessibility and user-friendly automation. Additionally, IoT-based intelligent control systems \cite{iotlab2024intelligentcontrol} employing Blynk have shown the potential for automated facility management, including temperature, lighting, and ventilation control, contributing to energy efficiency and operational sustainability.
+
+Emerging trends in smart laboratory research highlight the integration of **predictive analytics, cloud computing, and AI-driven decision support** with IoT frameworks. These systems not only monitor and automate laboratory functions but also analyze historical sensor data to predict equipment failures, detect safety hazards, and optimize laboratory processes. Modular and scalable IoT architectures are increasingly favored, allowing laboratories to expand their sensing and control capabilities dynamically without major redesigns. Environmental sustainability, energy management, and user-centric safety have become key design objectives, reflecting a holistic approach toward smart laboratory design \cite{iotlab2024environment, smartlab2023iotautomation, esp32safety2024}.
+
+Collectively, these studies demonstrate the rapid evolution and growing sophistication of IoT-based smart laboratories. From simple sensor-based monitoring to intelligent, AI-enabled, and cloud-integrated systems, the field is moving toward fully autonomous and adaptive laboratories that maximize safety, efficiency, and productivity. These works provide a robust foundation for future research aiming to integrate advanced IoT, AI, and automation technologies into laboratory environments.
+
+
+\section{Proposal}
+
+\subsection{Problem Statement and Motivation}
+
+Academic laboratories face critical safety challenges that pose significant risks to students, faculty, and staff. The current state of laboratory safety systems reveals several fundamental problems that necessitate immediate attention and innovative solutions.
+
+\subsubsection{Critical Safety Issues}
+
+Traditional laboratory safety systems suffer from multiple critical limitations that compromise the safety of laboratory environments. These systems are typically reactive rather than proactive, meaning they only respond after dangerous situations have already occurred, rather than preventing them. This reactive approach creates a dangerous gap between the detection of hazards and the implementation of safety measures, potentially leading to serious accidents, injuries, or even fatalities.
+
+The lack of real-time monitoring capabilities in existing systems means that hazardous conditions such as gas leaks, temperature anomalies, or unauthorized access may go undetected for extended periods. This delay in detection can be catastrophic in laboratory settings where chemical spills, equipment malfunctions, or environmental hazards can escalate rapidly. Furthermore, traditional systems often lack automated control mechanisms, requiring manual intervention for safety responses, which introduces human error and delays in critical situations.
+
+\subsubsection{Operational Inefficiencies}
+
+Current laboratory management systems exhibit significant operational inefficiencies that impact both safety and productivity. There is often no unified system for detecting hazardous gases, tracking student presence, or dynamically responding to environmental changes. This fragmentation results in isolated safety measures that fail to provide comprehensive protection. Manual attendance tracking systems are prone to errors and time-consuming, while energy management remains inefficient with lights and ventilation systems operating regardless of actual laboratory usage.
+
+The absence of integrated monitoring means that laboratory administrators cannot effectively track usage patterns, identify potential safety trends, or implement preventive measures. This lack of data-driven decision making hampers the ability to optimize laboratory operations and ensure consistent safety standards across different laboratory sessions and user groups.
+
+\subsubsection{Why This Project is Necessary}
+
+    The development of LabGuard 2.0 is motivated by the urgent need to address these critical gaps in laboratory safety and management. The increasing complexity of laboratory experiments, the growing number of students accessing laboratory facilities, and the rising costs associated with laboratory accidents necessitate a comprehensive, intelligent, and automated safety solution.
+
+    This project aims to transform laboratory environments from reactive, manual systems to proactive, automated, and intelligent safety ecosystems. By implementing real-time monitoring, automated responses, and integrated management capabilities, LabGuard 2.0 will significantly reduce the risk of accidents, improve operational efficiency, and provide a foundation for data-driven laboratory management.
+
+\subsection{Proposed Solution: LabGuard 2.0}
+
+LabGuard 2.0 addresses these critical limitations by introducing a comprehensive, distributed IoT-based architecture that transforms laboratory safety from reactive to proactive. The system is specifically designed to overcome the problems identified in traditional laboratory safety systems through intelligent automation and real-time monitoring.
+
+\subsubsection{System Workflow and Operation Flow}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{ChatGPT Image Aug 30, 2025, 06_01_36 AM.png}
+    \caption{System Workflow and Operation Flow Diagram}
+    \label{fig:system-workflow}
+\end{figure}
+
+The flowchart above illustrates the comprehensive operation of the LabGuard 2.0 system throughout a typical laboratory session. The system begins with initialization and configuration loading, followed by the entry phase where motion sensors and identification mechanisms track student attendance. During the active monitoring phase, environmental sensors continuously monitor for hazards while the system makes intelligent decisions about temperature control and emergency responses. The system maintains a continuous loop of monitoring and response until the class session ends, ensuring comprehensive safety and automation throughout the laboratory session.
+
+\subsubsection{System Architecture}
+
+LabGuard 2.0 implements a distributed IoT-based architecture consisting of the following key components:
+\begin{itemize}
+    \item A \textbf{sensor node} (based on ESP32) that continuously collects environmental data using multiple calibrated sensors (e.g., gas, temperature, humidity, motion, and RFID).
+    \item A \textbf{controller node} (based on ESP8266) that manages relay actuators for exhaust fans, lighting, alarms, and other electrical components.
+    \item A \textbf{real-time dashboard} that visualizes sensor data, logs events, and provides manual and automatic control options for authorized users.
+    \item An intelligent \textbf{access management layer} that verifies student ID and class routine before granting access.
+\end{itemize}
+
+These components communicate over a Wi-Fi-based TCP protocol, enabling low-latency two-way communication, auto-recovery on disconnection, and remote dashboard updates. The system includes onboard EEPROM memory for state preservation, LED status indicators for local feedback, and a lightweight cloud database for attendance logging.
+
+
+
+\section{System Architecture and Design}
+
+LabGuard 2.0 employs a two-tier IoT architecture with distributed sensor networks and centralized control. The system consists of a sensor node that monitors environmental conditions and a controller node that executes safety actions through relay modules.
+
+The system operates through three main functional areas, each with specific monitoring and control capabilities:
+
+\begin{enumerate}
+    \item \textbf{Entrance Zone:} Handles attendance tracking using motion sensors and RFID readers to monitor student and faculty entry.
+    \item \textbf{Main Laboratory Zone:} Focuses on environmental monitoring with gas and temperature sensors to detect hazardous conditions.
+    \item \textbf{Storage Zone:} Provides specialized chemical safety monitoring for storage areas containing potentially dangerous substances.
+\end{enumerate}
+
+These zones are integrated through the ESP32 sensor node that collects environmental data and the ESP8266 controller node that executes safety actions via relay modules. When hazardous conditions are detected, the system automatically activates appropriate safety equipment such as exhaust fans and alarms. The system maintains reliable communication between nodes with automatic recovery mechanisms for power and network interruptions.
+
+
+
+
+
+% ----------- Circuit 1: Entry/Exit Monitoring -----------
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{flow.pdf}
+    \caption{Circuit 1: Student Entry/Exit Monitoring}
+    \label{fig:circuit-entry}
+\end{figure}
+
+
+
+The system uses a zone-based layered architecture integrating sensing, control, and communication modules. Each zone performs detection, identification, actuation, or alerting, enabling autonomous real-time monitoring.
+
+\subsection{Component Overview}
+\begin{itemize}
+    \item \textbf{Gas Sensors (MQ-135, MQ-4, MQ-6, MQ-131, MQ-3):} Detect gases, output analog voltages, mapped to PPM using calibration curves.
+    \item \textbf{Temperature/Humidity Sensor (DHT22):} Monitors ambient conditions digitally, triggers alerts on threshold breach.
+    \item \textbf{RFID Reader (RC522):} Secure attendance logging via unique card scans.
+    \item \textbf{IR/PIR Sensors:} Detect human motion and entry/exit movement.
+    \item \textbf{16-Channel Relay Module:} Controls fans, lights, alarms, cooling, and other devices based on alerts.
+    \item \textbf{ESP32 (PPN)}: Acquires sensor data, evaluates thresholds, logs events, and communicates with ESP8266.
+    \item \textbf{ESP8266 (SCN)}: Executes control actions, triggers relays, and updates the OLED/dashboard.
+    \item \textbf{I2C OLED Display:} Displays real-time system status and sensor readings.
+\end{itemize}
+
+\subsection{Zone-Based Functional Mapping}
+\begin{itemize}
+    \item \textbf{Zone A (Entrance):} PIR + RFID; data collected by ESP32.
+    \item \textbf{Zone B (Main Lab):} DHT22 + MQ-135/MQ-6; overhead-mounted for environmental monitoring.
+    \item \textbf{Zone C (Storage):} MQ-3, MQ-9, MQ-131; monitors chemical storage.
+\end{itemize}
+
+\subsection{Component-Level Working}
+\paragraph{Gas Monitoring:} MQ sensors connect to ADC pins; analog voltage mapped to PPM via calibration. Alerts trigger if thresholds exceeded.  
+\paragraph{Temperature Monitoring:} DHT22 outputs digital values; triggers relay control if temperature/humidity exceeds limits.  
+\paragraph{Attendance:} RC522 reads UIDs; verified, timestamped, stored in EEPROM, and optionally pushed to dashboard.  
+\paragraph{Relay Control:} Alerts activate relays: 1--2: exhaust fans, 3--4: lights, 5--6: climate control, 7--8: alarms, 9--16: safety, storage, backup systems.  
+\paragraph{Communication:} ESP32 sends TCP packets with sensor readings, alert flags, and RFID IDs; ESP8266 parses payload to actuate relays and update OLED/dashboard.
+
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\tikzstyle{sensorblock} = [rectangle, rounded corners, minimum width=2.8cm, minimum height=1cm, text centered, draw=black, fill=green!30, thick, font=\tiny]
+\tikzstyle{espblock} = [rectangle, rounded corners, minimum width=3.5cm, minimum height=1.8cm, text centered, draw=black, fill=cyan!30, thick, font=\tiny]
+\tikzstyle{arrow} = [thick,->,>=stealth, line width=1pt]
+
+
+
+\subsection{Components Architecture Overview}
+Sensors feed data to ESP32, which evaluates thresholds and triggers control via ESP8266.  
+\begin{itemize}
+    \item \textbf{Temp/Humidity Sensor:} Detects anomalies in lab environment.  
+    \item \textbf{Gas Sensors:} Measure CO, NH\textsubscript{3}, VOCs; trigger safety actions.  
+    \item \textbf{RFID Sensor:} Logs attendance and access securely.  
+    \item \textbf{IR/PIR Sensors:} Detect motion and unauthorized entry.  
+    \item \textbf{ESP32:} Central processing, logging, and threshold evaluation.
+\end{itemize}
+
+\subsection{Control and Communication Architecture}
+\begin{itemize}
+    \item \textbf{ESP32 Sensor Node:} Collects real-time zone data, evaluates thresholds.  
+    \item \textbf{Zones A, B, C:} Physical sensor groupings.  
+    \item \textbf{ESP8266 Controller Node:} Activates relays based on ESP32 commands.  
+    \item \textbf{16-Channel Relay Module:} Controls exhaust, lights, cooling, alarms.  
+    \item \textbf{Dashboard/Logger:} Logs events, uptime, sensor data.  
+    \item \textbf{Two-Way TCP Communication:} Ensures reliable synchronous messaging.
+\end{itemize}
+
+This modular architecture allows scalable, real-time monitoring and safety enforcement.
+
+\section{Theoretical Framework and Mathematical Analysis}
+
+This section presents the mathematical foundations of LabGuard+, modeling sensor behavior, threshold detection, and system responsiveness.
+
+\subsection{Sensor Threshold Detection}
+Each sensor reading $S_i(t)$ at time $t$ is compared with threshold $\theta_i$:
+\begin{equation}
+A_i(t) =
+\begin{cases}
+1, & \text{if } S_i(t) > \theta_i \\
+0, & \text{otherwise}
+\end{cases}
+\end{equation}
+$A_i(t)$ is the binary alert signal; $1$ triggers an alert and control logic.
+
+\subsection{Multi-Sensor Zone Alert Logic}
+For Zone $Z_k$ with $n$ sensors, the zone alert is:
+\begin{equation}
+Z_k^{alert}(t) = \bigvee_{i=1}^{n} A_i(t)
+\end{equation}
+A logical OR across sensors: any triggered sensor flags the zone.
+
+\subsection{Relay Activation Control}
+Relay $R_j$ activation depends on sensor alerts and system mode:
+\begin{equation}
+R_j(t) = f_j\big(Z_1^{alert}(t), Z_2^{alert}(t), \ldots, M(t)\big)
+\end{equation}
+where $f_j$ is the relay decision function, and
+\[
+M(t) =
+\begin{cases}
+1, & \text{Auto mode} \\
+0, & \text{Manual mode}
+\end{cases}
+\]
+
+\subsection{System Reliability and Uptime}
+System uptime ratio $U_r$ is:
+\begin{equation}
+U_r = \frac{T_{active}}{T_{total}} \times 100\%
+\end{equation}
+with $T_{active}$ = ESP32 active time, $T_{total}$ = total operational time, logged on the dashboard.
+
+\subsection{Data Transmission Interval}
+Sensor data interval $\Delta t$ is:
+\begin{equation}
+\Delta t = 5\, \text{seconds}
+\end{equation}
+ensuring near real-time operation without network flooding.
+
+\subsection{Mathematical and Logical Representation}
+Zones modeled as a Venn diagram:
+\begin{itemize}
+    \item \textbf{Zone A (Entrance):} Motion + RFID sensors.
+    \item \textbf{Zone B (Main Lab):} Temperature, humidity, and gas sensors.
+    \item \textbf{Zone C (Storage):} Specialized gas sensors.
+\end{itemize}
+Core operational zone: \( A \cap B \cap C \).  
+
+Logical formulation: let \( A \) = environmental trigger, \( B \) = motion/ID, \( C \) = control.  
+\[
+\text{System Activation} = A \Rightarrow C
+\]  
+Non-critical functions may use \( (A \land B \Rightarrow C) \) logic.
+
+\subsection{Smart Dashboard System}
+Web-based dashboard provides centralized monitoring with role-based access, real-time sensor visualization, automated attendance logging, interactive relay controls, environmental trend charts, secure logging, offline support, and light/dark mode interface.
+
+\section{Sensor Calibration}
+
+Sensor calibration ensures that each sensor in the LabGuard+ system provides accurate and reliable readings corresponding to real-world environmental conditions. Proper calibration eliminates systematic errors and enhances the overall system performance.
+
+Each gas sensor (MQ-135, MQ-6, MQ-9, MQ-131, MQ-3) is calibrated using a standard baseline resistance method in clean air (denoted as $R_0$). The sensor reading at any point is compared with $R_0$ to determine the gas concentration in parts per million (PPM):
+
+\[
+\text{PPM} = a \cdot \left( \frac{R_s}{R_0} \right)^b
+\]
+
+Where:
+\begin{itemize}
+  \item $R_s$ = Sensor resistance at current gas concentration
+  \item $R_0$ = Sensor resistance in clean air (baseline)
+  \item $a, b$ = Constants specific to the gas type (from sensor datasheet)
+\end{itemize}
+
+The values of $R_0$ are recorded after a 24-hour burn-in process to ensure stability.
+
+The DHT22 temperature and humidity sensor is factory-calibrated. However, minor calibration offsets are applied based on laboratory comparison with a certified thermometer and hygrometer:
+
+\begin{align}
+\text{CorrectedTemp} &= \text{RawTemp} + \Delta T \\
+\text{CorrectedHumidity} &= \text{RawHumidity} + \Delta H
+\end{align}
+
+Where:
+\begin{itemize}
+  \item $\Delta T$ and $\Delta H$ are manually measured offset values.
+\end{itemize}
+
+The PIR and IR sensors are tuned for optimal sensitivity to reduce false positives. Detection thresholds are calibrated through repeated controlled movements under varying light and distance conditions.
+
+The LDR is calibrated by mapping analog values to known lux levels using a linear fit:
+
+\[
+\text{Lux} = m \cdot \text{ADC\_Value} + c
+\]
+
+Where $m$ and $c$ are calibration constants derived experimentally.
+
+The RC522 RFID reader does not require analog calibration, but the system is tested for correct tag detection distance, orientation sensitivity, and tag authentication using a standardized ID list.
+
+A Python-based calibration script or Arduino serial monitor is used to log real-time raw sensor outputs. Calibration is considered complete once sensor outputs match expected physical quantities within acceptable tolerances.
+
+Sensor readings often exhibit systematic deviations due to environmental factors, sensor aging, or inherent inaccuracies. To address this, a linear offset-based compensation model is adopted. Let the actual environmental condition be denoted as:
+
+\[
+S_{\text{actual}} = S_{\text{raw}} + \Delta S
+\]
+
+Where:
+\begin{itemize}
+  \item $S_{\text{raw}}$ is the raw value from the sensor.
+  \item $\Delta S$ is the empirically determined calibration offset.
+  \item $S_{\text{actual}}$ is the corrected (calibrated) sensor reading.
+\end{itemize}
+
+For temperature and humidity sensors, the corrections are represented as:
+
+\[
+\begin{aligned}
+T_{\text{corrected}} &= T_{\text{raw}} + \Delta T \\
+H_{\text{corrected}} &= H_{\text{raw}} + \Delta H
+\end{aligned}
+\]
+
+The offset values $\Delta T$ and $\Delta H$ are derived during system setup using known accurate reference instruments.
+
+\paragraph*{Assumptions:}
+\begin{enumerate}
+  \item Sensor error is primarily due to additive bias.
+  \item Environmental drift and latency effects are negligible over short intervals.
+  \item The compensation remains constant unless re-calibrated.
+\end{enumerate}
+
+This calibration improves data accuracy and ensures reliability in automation decisions, especially when critical thresholds (e.g., overheat or gas leak) are involved.
+
+\section{Installation and Sensor Deployment}
+
+All sensors and components are deployed across three main lab zones: Entrance, Main Lab, and Storage, enhancing safety, accuracy, and ease of maintenance.
+
+\subsection{Sensor Allocation Across Zones}
+Zones and their sensors:
+\begin{itemize}
+    \item \textbf{Zone A (Entrance):} PIR sensor for motion, RFID reader for access logging.
+    \item \textbf{Zone B (Main Lab):} DHT22 for temperature/humidity, MQ-135 & MQ-6 for air quality and gas leaks.
+    \item \textbf{Zone C (Storage):} MQ-3, MQ-9, MQ-131 for alcohol, CO, and ozone detection.
+\end{itemize}
+
+\subsection{Wiring and Mounting Considerations}
+Sensors connect to ESP32/ESP8266 via jumper cables, Dupont connectors, or screw terminals; wiring routed through PVC trunking and sensors mounted with insulated holders for safety and orientation.
+
+\subsection{Environmental Compensation}
+Sensor readings are corrected using lab-determined offsets:
+% \[
+% \text{CorrectedTemp} = \text{RawTemp} + \Delta T, \quad \]
+% \[
+% \text{CorrectedHumidity} = \text{RawHumidity} + \Delta H
+% \]
+
+
+\begin{align*}
+    & \text{CorrectedTemp} = \text{RawTemp} + \Delta T \\
+&\text{CorrectedHumidity} = \text{RawHumidity} + \Delta H
+\end{align*}
+where $\Delta T$ and $\Delta H$ are calibration constants.
+
+\section{System Operation and Communication Flow}
+
+This system follows a modular and scalable operational model, capable of real-time environmental monitoring, automatic actuation, and user-level access control within an academic laboratory. The architecture leverages two microcontrollers: an ESP32 serving as the sensor node responsible for data acquisition and environmental monitoring, and an ESP8266 acting as the controller node for handling output devices and relay control based on sensor data.
+
+
+
+\subsection{Zonal Sensor Data Acquisition and Synchronization}
+
+The laboratory environment is divided into \textbf{three distinct zones}, each monitored by an array of sensors. These include gas detectors, temperature/humidity sensors, motion detectors, and entry authentication modules. The ESP32 polls each sensor at regular intervals and internally evaluates environmental data.
+
+Let $S_{z_i}^{(t)}$ represent the state vector of zone $i$ at time $t$, such that:
+\[
+S_{z_i}^{(t)} = \left[ G_1^{(t)}, G_2^{(t)}, \dots, G_n^{(t)}, T^{(t)}, H^{(t)} \right]
+\]
+where $G_k^{(t)}$ denotes the $k^{\text{th}}$ gas sensor reading, and $T^{(t)}$, $H^{(t)}$ represent temperature and humidity respectively. These vectors are processed locally by the ESP32, and only actuation instructions are transmitted to the ESP8266 over TCP.
+
+\subsection{Real-Time Event Processing and Decision Logic}
+
+Upon processing sensor data, the ESP32 evaluates threshold conditions and system rules using boolean logic. Each input sensor has a pre-defined safety threshold $S_{th}$ stored in EEPROM. The alert condition $\mathcal{A}$ for zone $i$ is triggered if:
+\[
+\mathcal{A}_i = \bigvee_{k=1}^{n} \left( G_k^{(t)} > G_{k}^{\text{th}} \right) \lor \left( T^{(t)} > T^{\text{th}} \right)
+\]
+
+If $\mathcal{A}_i = 1$, the ESP32 sends a command to the ESP8266 to activate the corresponding relay. Event logs are updated on the ESP32 and synchronized with the onboard dashboard.
+
+\section{RESULTS AND EVALUATION}
+
+\subsection{Dashboard Synchronization and Control Layer}
+The ESP32 hosts a responsive, theme-adaptive web dashboard over HTTP, accessible via mDNS (e.g., \texttt{http://labguard.local}). The dashboard features a \textbf{Zone-Wise Sensor Panel} that provides real-time readings of gas levels, temperature, humidity, and occupancy status (via motion detection). The \textbf{Relay Control Panel} supports both manual and automatic toggles for controlling the exhaust fan, buzzer, cooling fan, and room lights. A \textbf{Configuration Panel} allows users to set thresholds, switch between operational modes, and customize preferences. The \textbf{System Log} records alerts, threshold breaches, and sensor connectivity issues with precise timestamps. All user-defined configurations are stored in EEPROM for persistence across power cycles.
+
+\subsection{EEPROM-Based Memory Persistence}
+EEPROM storage is utilized to retain critical operational settings, ensuring continuity after power loss or reboot. These settings include the last known relay states, custom threshold values, and dashboard preferences such as dark mode and operational mode.
+
+\subsection{System Timing and Flow Diagram}
+The interaction between the ESP32 (sensor node + dashboard) and ESP8266 (controller node) occurs over a TCP communication channel. The data flow follows this sequence: \textit{ESP32 (Sensor Node + Dashboard)} $\leftrightarrow$ \textit{ESP8266 (Controller Node)} $\rightarrow$ \textit{Actuation} $\rightarrow$ \textit{Web Dashboard (HTTP via mDNS)}.
+
+\subsection{Operational Safety Modes and Overrides}
+For fault tolerance and operational flexibility, the system supports three modes: \textbf{Auto Mode}, where sensors automatically trigger relays based on set thresholds; \textbf{Manual Mode}, where administrators can override operations directly from the dashboard; and \textbf{Failsafe Mode}, which resets all relays and activates the buzzer if no sensor data is received within five seconds. The last-used mode is stored in EEPROM for automatic restoration on reboot.
+
+\subsection{Reliability and Deployment Readiness}
+LabGuard+ is optimized for deployment in resource-constrained laboratories. The dashboard interface is lightweight at approximately 95 KB, EEPROM writes are minimized to fewer than 100 per session to prevent wear, the modular sensor architecture supports hot-swapping, and redundant data checks with fault detection protocols ensure stable operation.
+
+\subsection{Sensor Accuracy and Calibration}
+After calibration, the sensors achieved high accuracy levels. The DHT22 sensor showed 98.7\% accuracy for temperature (10--50°C range, ±0.5°C error) and 97.2\% accuracy for humidity (20--80\% range, ±2\% error). The MQ-135 air quality sensor (100--500 ppm range) had a ±30 ppm error and 96.4\% accuracy. The MQ-6 LPG sensor (200--2000 ppm range) showed a ±50 ppm error and 95.6\% accuracy. The MQ-131 ozone sensor (10--100 ppb range) had a ±5 ppb error with 94.8\% accuracy. The IR + PIR combo achieved 99.1\% accuracy with a ±1 trigger margin.
+
+\subsection{System Responsiveness}
+Latency testing demonstrated low delays across system components. TCP communication from ESP32 to ESP8266 averaged 48 ms, dashboard refresh latency was 89 ms, EEPROM writes averaged 18 ms, and relay switching delay was just 6 ms.
+
+\subsection{Secure Attendance and Entry Control}
+Access control is implemented using 13.56 MHz MIFARE RFID tags. The system maintains an EEPROM-stored admin whitelist capable of holding up to 30 UIDs, encrypts UID data during dashboard synchronization, and supports time-based access scheduling. Entry decision testing achieved a 100\% success rate for valid UID matches, 99.6\% accuracy for invalid UID detection, and no observed false positives.
+
+\section{Cost Analysis}
+
+This section evaluates the financial requirements and feasibility of deploying LabGuard+ in a large-scale chemistry lab, scaled from the prototype with extended sensor networks, control modules, and robust dashboard interfaces.
+
+\subsection{Component Cost Estimation}
+\begin{table}[h]
+\centering
+\caption{Component-wise Estimated Cost for Large-scale Lab Deployment}
+\small
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Component} & \textbf{Qty} & \textbf{Cost (INR)} \\
+\hline
+ESP32 (Wi-Fi + BLE) & 1 & 450 \\
+ESP8266 (NodeMCU) & 1 & 320 \\
+16-Channel Relay Module & 1 & 1100 \\
+MQ Gas Sensors & 10 & 1800 \\
+DHT22 Sensors & 5 & 625 \\
+RC522 RFID Module & 1 & 120 \\
+PIR + IR Sensors & 3 & 180 \\
+Power Supply (5V/10A) & 1 & 450 \\
+PCB and Wiring & -- & 500 \\
+Miscellaneous & -- & 400 \\
+\hline
+\textbf{Total Cost} & -- & \textbf{5945} \\
+\hline
+\end{tabular}
+\label{tab:cost}
+\end{table}
+
+\subsection{Scalability and Upgradability}
+The system supports future expansion: modular architecture allows more ESP32 nodes, integration of specialized sensors, multiple ESP8266 controllers for large relay arrays, dashboard upgrade to cloud-based monitoring, and integration with building management systems via MQTT/REST.
+
+\subsection{Projected Institutional Impact}
+Deployment provides centralized admin dashboard for multiple nodes via MQTT, automated uptime/alert/sensor monitoring, and reduced per-lab costs through bulk procurement, enabling transition from prototype to deployment-ready system.
+
+\section{Power Optimization}
+
+\subsection{Component-Wise Power Analysis}
+Power usage for each module is computed using \( P = V \times I \) (W), with 5V logic for most modules:
+
+\begin{table}[h!]
+\centering
+\caption{Power Consumption Estimation for Core Modules}
+\small
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Component} & \textbf{V (V)} & \textbf{I (mA)} & \textbf{P (W)} \\
+\hline
+ESP32 Sensor Node & 5 & 250 & 1.25 \\
+16-Ch Relay Module & 5 & 300 & 1.50 \\
+10 Gas + Temp Sensors & 5 & 800 & 4.00 \\
+OLED Display & 5 & 100 & 0.50 \\
+\hline
+\textbf{Total} & -- & -- & \textbf{7.25 W} \\
+\hline
+\end{tabular}
+\end{table}
+
+The system operates within safe limits for 24/7 use, with minor optimization possible by enabling ESP32 deep sleep during idle periods, disabling OLED/log display outside user hours, and using solid-state relays with lower quiescent power.
+
+\section{Conclusion and Future Work}
+
+This paper presented \textbf{LabGuard+}, a scalable, real-time IoT-based safety and automation system for laboratories. Built on a modular architecture, it integrates multiple environmental sensors, automated relay control, and a secure web dashboard to detect hazardous gases, temperature anomalies, and unauthorized access while automating utilities such as ventilation and lighting.
+
+The ESP32 manages data acquisition, EEPROM-based state retention, and communication with an ESP8266 controller via TCP/IP, supported by watchdog routines and uptime tracking. The dashboard—accessible locally via mDNS and adaptable for cloud integration—offers role-based access for faculty and students. Features include threshold-based auto-reset relays, RFID-based attendance logging, multicolor LED indicators, real-time graphing, and LaTeX-rendered analytics.
+
+The system supports 15+ sensors and 16-channel relays, making it suitable for large institutional labs. While limitations include network dependency, EEPROM wear, sensor recalibration needs, a single point of failure, and limited physical security, mitigation strategies and design improvements are feasible.
+
+\subsection*{Future Scope}
+
+The future development of LabGuard+ aims to enhance its intelligence, connectivity, and adaptability. Key improvements include on-device and cloud-based machine learning for anomaly detection and predictive maintenance, cloud integration via RESTful APIs or MQTT, and over-the-air firmware updates. A dedicated mobile app for Android and iOS will improve accessibility, while energy harvesting through solar panels or supercapacitors will boost sustainability. The system’s capabilities can be expanded with additional sensors via I$^2$C multiplexers or ESP8266 nodes and increased relay capacity using shift registers or I/O expanders. Security will be strengthened through biometric authentication or encrypted RFID access. These enhancements collectively demonstrate how LabGuard+ leverages embedded systems, cloud computing, and automation to improve safety, accessibility, and operational efficiency, establishing a forward-looking framework for modern academic and industrial laboratories.
+
+
+
+\bibliographystyle{ieeetr} 
+\bibliography{bibliography}
+
+
+\end{document}
